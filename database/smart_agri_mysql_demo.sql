@@ -196,7 +196,8 @@ CREATE TABLE IF NOT EXISTS `leafAnalyses` (
   `deviceId` INT NULL,
   `uploadedBy` INT NULL,
   `capturedAt` DATETIME(3) NOT NULL,
-  `diseaseId` INT NOT NULL,
+  `diseaseName` VARCHAR(180) NOT NULL,
+  `modelLabel` VARCHAR(180) NULL,
   `confidence` DECIMAL(5,4) NOT NULL,
   `boundingBoxes` JSON NULL,
   `predictions` JSON NULL,
@@ -212,11 +213,9 @@ CREATE TABLE IF NOT EXISTS `leafAnalyses` (
   UNIQUE KEY `leafAnalyses_eventId_unique` (`eventId`),
   KEY `idx_leafAnalyses_deviceId` (`deviceId`),
   KEY `idx_leafAnalyses_uploadedBy` (`uploadedBy`),
-  KEY `idx_leafAnalyses_diseaseId` (`diseaseId`),
   KEY `idx_leafAnalyses_capturedAt` (`capturedAt`),
   CONSTRAINT `fk_leafAnalyses_device` FOREIGN KEY (`deviceId`) REFERENCES `devices` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  CONSTRAINT `fk_leafAnalyses_uploadedBy` FOREIGN KEY (`uploadedBy`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
-  CONSTRAINT `fk_leafAnalyses_disease` FOREIGN KEY (`diseaseId`) REFERENCES `diseases` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+  CONSTRAINT `fk_leafAnalyses_uploadedBy` FOREIGN KEY (`uploadedBy`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- 9. ALERTS ----------------------------------------------------------------
